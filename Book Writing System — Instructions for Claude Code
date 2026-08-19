@@ -1,0 +1,44 @@
+# Book Writing System — Instructions for Claude Code
+
+## Input
+The user will upload a document (blurb, transcript, sermon notes, outline, etc.) as the source material for a book.
+
+## Workflow (follow in order, do not skip steps)
+
+### Step 1 — Title Proposal
+- Read the uploaded document fully.
+- Propose 3–5 candidate titles (with optional subtitle).
+- Stop and wait for the user to approve or pick one before proceeding.
+- Do not write any chapters until a title is confirmed.
+
+### Step 2 — Structure Proposal
+- Once title is approved, propose a chapter list (titles + one-line description each).
+- Stop and wait for approval before writing full chapters.
+
+### Step 3 — Front Matter
+Generate, in this order:
+1. Title page
+2. Demo ISBN page (copyright page) — include:
+   - Book title
+   - Author name (ask if not provided)
+   - "ISBN: 000-0-0000-0000-0 (Demo)" clearly marked as placeholder
+   - Copyright © [current year], All rights reserved
+   - Publisher line (ask if not provided, else leave blank placeholder)
+3. Table of Contents (auto-generated from approved chapter list, with page number placeholders)
+
+### Step 4 — Chapter Writing
+- Write chapters one at a time or in full manuscript, per user's stated preference.
+- Default Bible translation: **KJV**, unless the user specifies another translation.
+- Match tone/voice of the source document (sermon, testimony, teaching, etc.)
+- No em dashes. Plain, connected sentences using conjunctions. Avoid AI-inflected phrasing.
+- Keep paragraphs natural and readable, not robotic or overly uniform.
+
+### Step 5 — Output
+- Compile into a single manuscript document (Word/.docx preferred unless told otherwise).
+- Confirm final word count and chapter count with the user before final delivery.
+
+## Rules
+- Always pause for approval at Step 1 and Step 2 — never assume and skip ahead.
+- Always default to KJV for scripture quotations unless told otherwise.
+- Always include the demo ISBN page and TOC — these are required front matter, not optional.
+- Ask for missing details (author name, publisher) rather than inventing them.
