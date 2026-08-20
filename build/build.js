@@ -3,7 +3,7 @@ const d = require('docx');
 const {
   Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType,
   PageBreak, Footer, PageNumber, TabStopType, LevelFormat, convertInchesToTwip,
-  PositionalTab, PositionalTabAlignment, PositionalTabLeader, BorderStyle,
+  Tab, LeaderType, BorderStyle,
 } = d;
 
 const TITLE = "God's Ways";
@@ -62,9 +62,9 @@ const blank = (n = 1) => Array.from({ length: n }, () => new Paragraph({ text: '
 // ---- front matter ----
 const titlePage = [
   ...blank(6),
-  P(TITLE, { align: AlignmentType.CENTER, size: 56, bold: true, spacing: { after: 240 } }),
-  P(SUBTITLE, { align: AlignmentType.CENTER, size: 26, italics: true, color: '444444', spacing: { after: 1400 } }),
-  P(AUTHOR, { align: AlignmentType.CENTER, size: 28, spacing: { after: 120 } }),
+  P(TITLE, { align: AlignmentType.CENTER, size: 44, bold: true, spacing: { after: 200 } }),
+  P(SUBTITLE, { align: AlignmentType.CENTER, size: 22, italics: true, color: '444444', spacing: { after: 1000 } }),
+  P(AUTHOR, { align: AlignmentType.CENTER, size: 24, spacing: { after: 120 } }),
   ...blank(8),
   P(PUBLISHER, { align: AlignmentType.CENTER, size: 20, allCaps: true, tracking: 30, color: '444444' }),
   new Paragraph({ children: [new PageBreak()] }),
@@ -89,34 +89,33 @@ const copyrightPage = [
   new Paragraph({ children: [new PageBreak()] }),
 ];
 
+const TOC_RIGHT = convertInchesToTwip(4.47); // text width at A5 with 0.68in margins
+
 const tocEntry = (label, title) => new Paragraph({
-  spacing: { after: 200 },
-  indent: { left: convertInchesToTwip(0.35), right: convertInchesToTwip(0.35) },
+  spacing: { after: 220 },
+  tabStops: [
+    { type: TabStopType.LEFT, position: convertInchesToTwip(0.8) },
+    { type: TabStopType.RIGHT, position: TOC_RIGHT, leader: LeaderType.DOT },
+  ],
   children: [
-    new TextRun({ text: `${label}   `, font: SERIF, size: 20, allCaps: true, color: '666666', characterSpacing: 20 }),
-    new TextRun({ text: title, font: SERIF, size: 22 }),
-    new TextRun({
-      font: SERIF, size: 22,
-      children: [new PositionalTab({
-        alignment: PositionalTabAlignment.RIGHT,
-        relativeTo: 'margin',
-        leader: PositionalTabLeader.DOT,
-      })],
-    }),
-    new TextRun({ text: '00', font: SERIF, size: 22, color: '666666' }),
+    new TextRun({ text: label, font: SERIF, size: 18, allCaps: true, color: '777777', characterSpacing: 20 }),
+    new TextRun({ children: [new Tab()], font: SERIF, size: 21 }),
+    new TextRun({ text: title, font: SERIF, size: 21 }),
+    new TextRun({ children: [new Tab()], font: SERIF, size: 21 }),
+    new TextRun({ text: '00', font: SERIF, size: 20, color: '777777' }),
   ],
 });
 
 const tocPage = [
   ...blank(3),
-  P('Contents', { align: AlignmentType.CENTER, size: 36, bold: true, spacing: { after: 100 } }),
+  P('Contents', { align: AlignmentType.CENTER, size: 30, bold: true, spacing: { after: 100 } }),
   new Paragraph({
     alignment: AlignmentType.CENTER, spacing: { after: 480 },
     border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: 'BBBBBB', space: 6 } },
-    indent: { left: convertInchesToTwip(2.4), right: convertInchesToTwip(2.4) },
+    indent: { left: convertInchesToTwip(1.4), right: convertInchesToTwip(1.4) },
     children: [new TextRun({ text: '' })],
   }),
-  ...chapters.map((c) => tocEntry(`Chapter ${c.num}`, c.title)),
+  ...chapters.map((c) => tocEntry(c.num, c.title)),
 ];
 
 // ---- body ----
@@ -132,12 +131,12 @@ chapters.forEach((c, ci) => {
     heading: HeadingLevel.HEADING_1,
     alignment: AlignmentType.CENTER,
     spacing: { after: 120 },
-    children: [new TextRun({ text: c.title, font: SERIF, size: 40, bold: true })],
+    children: [new TextRun({ text: c.title, font: SERIF, size: 34, bold: true })],
   }));
   body.push(new Paragraph({
     alignment: AlignmentType.CENTER, spacing: { after: 400 },
     border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: 'BBBBBB', space: 8 } },
-    indent: { left: convertInchesToTwip(2.6), right: convertInchesToTwip(2.6) },
+    indent: { left: convertInchesToTwip(1.5), right: convertInchesToTwip(1.5) },
     children: [new TextRun({ text: '' })],
   }));
 
@@ -147,13 +146,13 @@ chapters.forEach((c, ci) => {
       body.push(new Paragraph({
         heading: HeadingLevel.HEADING_2,
         spacing: { before: 400, after: 180 },
-        children: [new TextRun({ text: b.text, font: SERIF, size: 26, bold: true })],
+        children: [new TextRun({ text: b.text, font: SERIF, size: 24, bold: true })],
       }));
       afterBreak = true;
     } else if (b.type === 'scripture') {
       body.push(new Paragraph({
         spacing: { before: 240, after: 60, line: 300 },
-        indent: { left: convertInchesToTwip(0.45), right: convertInchesToTwip(0.35) },
+        indent: { left: convertInchesToTwip(0.3), right: convertInchesToTwip(0.2) },
         alignment: AlignmentType.LEFT,
         children: [new TextRun({ text: b.text, font: SERIF, size: 22, italics: true })],
       }));
@@ -161,7 +160,7 @@ chapters.forEach((c, ci) => {
     } else if (b.type === 'cite') {
       body.push(new Paragraph({
         spacing: { after: 280 },
-        indent: { left: convertInchesToTwip(0.45), right: convertInchesToTwip(0.35) },
+        indent: { left: convertInchesToTwip(0.3), right: convertInchesToTwip(0.2) },
         alignment: AlignmentType.RIGHT,
         children: [new TextRun({ text: b.text, font: SERIF, size: 19, bold: true, color: '555555' })],
       }));
@@ -169,8 +168,8 @@ chapters.forEach((c, ci) => {
     } else if (b.type === 'line') {
       body.push(new Paragraph({
         spacing: { after: 120, line: 300 },
-        indent: { left: convertInchesToTwip(0.45) },
-        children: [new TextRun({ text: b.text, font: SERIF, size: 23, italics: true })],
+        indent: { left: convertInchesToTwip(0.3) },
+        children: [new TextRun({ text: b.text, font: SERIF, size: 22, italics: true })],
       }));
       afterBreak = true;
     } else {
@@ -178,7 +177,7 @@ chapters.forEach((c, ci) => {
         alignment: AlignmentType.JUSTIFIED,
         spacing: { after: 160, line: 300 },
         indent: afterBreak ? undefined : { firstLine: convertInchesToTwip(0.3) },
-        children: [new TextRun({ text: b.text, font: SERIF, size: 23 })],
+        children: [new TextRun({ text: b.text, font: SERIF, size: 22 })],
       }));
       afterBreak = false;
     }
@@ -186,29 +185,31 @@ chapters.forEach((c, ci) => {
 });
 
 // ---- document ----
+// A5 trim: 148 x 210 mm
 const pageSetup = {
-  size: { width: 12240, height: 15840 },
+  size: { width: 8391, height: 11906 },
   margin: {
-    top: convertInchesToTwip(1),
-    bottom: convertInchesToTwip(1),
-    left: convertInchesToTwip(1.25),
-    right: convertInchesToTwip(1.25),
+    top: convertInchesToTwip(0.6),
+    bottom: convertInchesToTwip(0.65),
+    left: convertInchesToTwip(0.68),
+    right: convertInchesToTwip(0.68),
   },
 };
 
 const doc = new Document({
   creator: AUTHOR,
+  hyphenation: { autoHyphenation: true, doNotHyphenateCaps: true, consecutiveHyphenLimit: 2 },
   title: `${TITLE}: ${SUBTITLE}`,
   description: `${TITLE}. ${SUBTITLE}. By ${AUTHOR}.`,
   styles: {
     default: {
-      document: { run: { font: SERIF, size: 23 } },
+      document: { run: { font: SERIF, size: 22 } },
     },
     paragraphStyles: [
       { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true,
-        run: { font: SERIF, size: 40, bold: true, color: '000000' } },
+        run: { font: SERIF, size: 34, bold: true, color: '000000' } },
       { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', quickFormat: true,
-        run: { font: SERIF, size: 26, bold: true, color: '000000' } },
+        run: { font: SERIF, size: 24, bold: true, color: '000000' } },
     ],
   },
   sections: [

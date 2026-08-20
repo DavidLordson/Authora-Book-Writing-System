@@ -35,10 +35,15 @@ Generate, in this order:
 
 ### Step 5 — Output
 - Compile into a single manuscript document (Word/.docx preferred unless told otherwise).
-- Confirm final word count and chapter count with the user before final delivery.
+- **Page size: A5 (148 x 210 mm).**
+- **Length: not more than 120 pages and not less than 90 pages.** Measure the real rendered page count, do not estimate it.
+- If the draft falls outside that range, expand or tighten the chapters until it lands inside, then re-measure.
+- Confirm final word count, chapter count and page count with the user before final delivery.
 
 ## Rules
 - Always pause for approval at Step 1 and Step 2 — never assume and skip ahead.
 - Always default to KJV for scripture quotations unless told otherwise.
 - Always include the demo ISBN page and TOC — these are required front matter, not optional.
 - Ask for missing details (author name, publisher) rather than inventing them.
+- Always set the page size to A5 (148 x 210 mm).
+- Always keep the finished book between 90 and 120 pages, and verify the page count by rendering the document rather than estimating from word count.
