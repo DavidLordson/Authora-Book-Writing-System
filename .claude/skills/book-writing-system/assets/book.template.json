@@ -1,0 +1,11 @@
+{
+  "title": "Book Title",
+  "subtitle": "Optional Subtitle",
+  "author": "Author Name",
+  "publisher": "Publisher Name",
+  "year": 2026,
+  "isbn": "000-0-0000-0000-0 (Demo)",
+  "scriptureTranslation": "King James Version",
+  "trim": "a5",
+  "font": "Garamond"
+}
